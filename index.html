@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>साद्दाहक क्विक - 10 मिनट में सुपरफास्ट डिलीवरी | SadaHaq Quick</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <!-- Rule 9: Indian Mobile Validator Reusable Widget -->
+  <script src="/static/indian-mobile-validator.js"></script>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="app-header">
+    <div class="header-container">
+      
+      <!-- Brand Logo & Name -->
+      <div class="brand-section" onclick="window.location.reload()">
+        <div class="brand-logo">⚡</div>
+        <div class="brand-names">
+          <div class="brand-title">
+            <span data-i18n="brand_name">साद्दाहक</span>
+            <span style="color: var(--gold-dark);" data-i18n="brand_suffix">क्विक</span>
+          </div>
+          <div class="brand-tagline" data-i18n="brand_tagline">10 मिनट में सुपरफास्ट डिलीवरी</div>
+        </div>
+      </div>
+
+      <!-- Location Badge -->
+      <div class="location-badge" id="locationBadge" title="स्थान बदलें / Change Location">
+        <div class="time-pill">⚡ <span data-i18n="delivery_time">10 मिनट</span></div>
+        <div class="location-details">
+          <span class="location-title" data-i18n="deliver_to">डिलीवरी पता:</span>
+          <span class="location-text" id="headerLocationText" data-i18n="location_default">मॉडल टाउन, रोहतक - 124001</span>
+        </div>
+      </div>
+
+      <!-- Live Search Bar -->
+      <div class="search-container">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="search-input" 
+            data-i18n-placeholder="search_placeholder" 
+            placeholder="दूध, ब्रेड, आटा, दाल, मैगी, चिप्स खोजें..." 
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- View Mode Switcher -->
+        <div class="view-mode-pill">
+          <button id="viewStoreBtn" class="mode-btn active" title="10-Minute Delivery Store" data-i18n="view_store">⚡ क्विक स्टोर</button>
+          <button id="viewMasterBtn" class="mode-btn" title="Master Catalog: Blinkit vs Amazon vs JioMart" data-i18n="view_master">📊 मास्टर कैटलॉग</button>
+        </div>
+
+        <!-- Rule 4 Contextual Language Toggle Button -->
+        <button id="langToggleBtn" class="lang-switch-btn" data-i18n="lang_toggle_btn">English ➔</button>
+
+        <button id="profileBtn" class="profile-btn">
+          <span>👤</span>
+          <span data-i18n="profile_btn">अकाउंट</span>
+        </button>
+
+        <button id="cartPillBtn" class="cart-pill-btn">
+          <span>🛒</span>
+          <span data-i18n="cart_btn">कार्ट</span>
+          <span class="cart-count-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Categories Horizontal Navigation Bar -->
+  <nav class="category-nav">
+    <div class="category-list" id="categoryList">
+      <!-- Injected by app.js -->
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Master Catalog Comparison Section (Hidden by default, shown when Master mode clicked) -->
+    <section class="master-catalog-section" id="masterCatalogSection" style="display: none;">
+      <div class="master-hero-card">
+        <div class="master-hero-content">
+          <h2 data-i18n="master_title">📊 क्विक कॉमर्स मास्टर कैटलॉग (ब्लिंकिट • अमेज़न • जियोमार्ट)</h2>
+          <p data-i18n="master_desc">ब्लिंकिट, अमेज़न और जियोमार्ट पर लाइव कीमतों और डिलीवरी समय की सीधी तुलना।</p>
+          <div class="master-stats-row" id="masterStatsRow">
+            <div class="stat-box"><span class="stat-num" id="statSkus">64</span><span class="stat-label" data-i18n="stat_skus_lbl">मास्टर SKU</span></div>
+            <div class="stat-box"><span class="stat-num" id="statBrands">47</span><span class="stat-label" data-i18n="stat_brands_lbl">शीर्ष ब्रांड</span></div>
+            <div class="stat-box"><span class="stat-num" id="statSavings">₹19.80</span><span class="stat-label" data-i18n="stat_savings_lbl">औसत बचत</span></div>
+          </div>
+        </div>
+        <div class="master-export-actions">
+          <a href="/static/master_catalog.json" download class="export-btn json-btn" data-i18n="dl_json">📥 JSON डाउनलोड</a>
+          <a href="/static/master_catalog.csv" download class="export-btn csv-btn" data-i18n="dl_csv">📥 CSV डाउनलोड</a>
+        </div>
+      </div>
+
+      <!-- Platform Filter Pills -->
+      <div class="platform-filter-bar">
+        <button class="plat-pill active" data-plat="all" data-i18n="plat_all">सभी प्लेटफॉर्म (All Deals)</button>
+        <button class="plat-pill" data-plat="Blinkit" data-i18n="plat_blinkit">⚡ सबसे सस्ता: ब्लिंकिट (10 Mins)</button>
+        <button class="plat-pill" data-plat="Amazon" data-i18n="plat_amazon">📦 सबसे सस्ता: अमेज़न (Prime/Fresh)</button>
+        <button class="plat-pill" data-plat="JioMart" data-i18n="plat_jiomart">🛍️ सबसे सस्ता: जियोमार्ट (Best Price)</button>
+      </div>
+
+      <!-- Master Products Grid with Comparison -->
+      <div class="master-grid" id="masterGrid">
+        <!-- Injected by app.js -->
+      </div>
+    </section>
+
+    <!-- Hero Promo Banner -->
+    <section class="hero-banner">
+      <div class="hero-text-wrap">
+        <h1 data-i18n="hero_title">10 मिनट में रोजमर्रा का ताज़ा सामान घर पर!</h1>
+        <p data-i18n="hero_sub">सब्जियां, फल, दूध, ब्रेड और राशन एमआरपी से भारी छूट पर।</p>
+        <div class="hero-badges">
+          <span class="hero-badge" data-i18n="hero_b1">⚡ 10 मिनट डिलीवरी</span>
+          <span class="hero-badge" data-i18n="hero_b2">🛡️ 100% ताज़गी की गारंटी</span>
+          <span class="hero-badge" data-i18n="hero_b3">🛵 मुफ़्त डिलीवरी ₹199 पर</span>
+        </div>
+      </div>
+      <div class="hero-promo-code">
+        <div class="promo-tag" data-i18n="promo_tag">पहला ऑर्डर कूपन</div>
+        <div class="promo-val">QUICK10</div>
+        <div class="promo-sub" data-i18n="promo_sub">पाएं फ्लैट ₹100 की छूट</div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+      <div class="section-header">
+        <div class="section-title">
+          <span>🛒</span>
+          <span id="sectionTitleText" data-i18n="all_categories">सभी श्रेणियां</span>
+        </div>
+        <div class="section-count" id="productsCount">लोड हो रहा है...</div>
+      </div>
+
+      <!-- Products Dynamic Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Dynamic Product Cards Injected Here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sliding Cart Drawer Overlay -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- Reactive Sliding Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <div class="cart-title">
+        <span>🛍️</span>
+        <span data-i18n="cart_title">मेरी टोकरी</span>
+      </div>
+      <button class="close-btn" id="cartCloseBtn">✕</button>
+    </div>
+
+    <!-- Scrollable Items & Bill -->
+    <div class="cart-items-scroll" id="cartItemsScroll">
+      <!-- Injected by app.js -->
+    </div>
+
+    <!-- Sticky Cart Footer -->
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+      <button class="checkout-action-btn" id="proceedCheckoutBtn">
+        <span data-i18n="proceed_checkout">ऑर्डर करने के लिए आगे बढ़ें</span>
+        <span id="checkoutTotalDisplay">₹0</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout & Delivery Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" data-i18n="checkout_title">डिलीवरी और भुगतान</div>
+        <button class="close-btn" id="checkoutModalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="checkoutForm">
+          <div class="form-group">
+            <label class="form-label" data-i18n="cust_name">ग्राहक का पूरा नाम</label>
+            <input type="text" id="checkoutName" class="form-input" required placeholder="उदा. विजय कुमार / Vijay Kumar" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="cust_phone">10 अंकों का भारतीय मोबाइल नंबर</label>
+            <input type="tel" id="checkoutPhone" class="form-input" required maxlength="10" placeholder="9812451203" />
+            <div class="input-hint" id="phoneHint">DoT श्रृंखला: केवल 6, 7, 8 या 9 से शुरू होने वाले 10 अंक।</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="cust_address">मकान / फ्लैट नंबर, गली, लैंडमार्क</label>
+            <textarea id="checkoutAddress" class="form-input" rows="2" required placeholder="फ्लैट 402, ब्लॉक B, मॉडल टाउन, रोहतक"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="cust_pincode">पिनकोड</label>
+            <input type="text" id="checkoutPincode" class="form-input" value="124001" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="payment_method">भुगतान का तरीका</label>
+            <div class="payment-options">
+              <label class="payment-radio-label selected">
+                <input type="radio" name="paymentMethod" value="UPI" checked style="display:none;" />
+                <span>📱</span>
+                <span data-i18n="upi">UPI (गूगल पे / फोनपे)</span>
+              </label>
+              <label class="payment-radio-label">
+                <input type="radio" name="paymentMethod" value="COD" style="display:none;" />
+                <span>💵</span>
+                <span data-i18n="cod">कैश ऑन डिलीवरी</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" id="checkoutSubmitBtn" class="modal-submit-btn" data-i18n="place_order_btn">
+            10 मिनट डिलीवरी ऑर्डर दर्ज करें
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Order Tracking Modal -->
+  <div class="modal-overlay" id="trackingModal">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="modal-title" data-i18n="tracking_title">लाइव ऑर्डर ट्रैकिंग</div>
+        <button class="close-btn" id="trackingModalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Order ID & Countdown Badge -->
+        <div class="tracking-header-badge">
+          <div>
+            <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase;">ऑर्डर संख्या:</div>
+            <div class="order-id-txt" id="trackingOrderId">SHQ-00000</div>
+          </div>
+          <div class="countdown-timer-box">
+            <span>⚡</span>
+            <span id="countdownTimer">10:00</span>
+          </div>
+        </div>
+
+        <!-- 5-Stage Stepper -->
+        <div class="tracking-stepper" id="trackingStepper">
+          <!-- Injected dynamically by app.js -->
+        </div>
+
+        <!-- Delivery Partner Details Card -->
+        <div class="rider-card" id="trackingRiderCard">
+          <!-- Injected dynamically -->
+        </div>
+
+        <!-- Items Summary -->
+        <div style="margin-top: 16px; background: var(--bg-surface); border-radius: var(--radius-md); padding: 14px;">
+          <div style="font-size: 12px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 6px;" data-i18n="order_items_label">
+            ऑर्डर का सामान
+          </div>
+          <div id="trackingItemsList"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Location Modal -->
+  <div class="modal-overlay" id="locationModal">
+    <div class="modal-card" style="max-width: 400px;">
+      <div class="modal-header">
+        <div class="modal-title" data-i18n="change_location">स्थान बदलें</div>
+        <button class="close-btn" id="locationModalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">डिलीवरी इलाका / Area</label>
+          <input type="text" id="locationInput" class="form-input" value="मॉडल टाउन, रोहतक - 124001" />
+        </div>
+        <button id="saveLocationBtn" class="modal-submit-btn">स्थान सुरक्षित करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Modal (Rule 4 Persistent Language Selection & Profile) -->
+  <div class="modal-overlay" id="accountModal">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <div class="modal-title" data-i18n="profile_btn">अकाउंट एवं भाषा सेटिंग्स</div>
+        <button class="close-btn" id="accountModalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align: center; margin-bottom: 18px;">
+          <div style="width: 56px; height: 56px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; color: #FFFDF9; margin: 0 auto 8px;">
+            👤
+          </div>
+          <div style="font-size: 16px; font-weight: 800; color: var(--text-primary);">SadaHaq Quick Member</div>
+          <div style="font-size: 12px; color: var(--text-secondary);">Dark Store: Rohtak Hub #1</div>
+        </div>
+
+        <div style="background: var(--bg-surface); border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px;">
+          <div style="font-size: 12px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px;">
+            भाषा चुनें / Choose Language
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="modal-submit-btn" style="margin-top: 0; background: var(--gold);" onclick="app.currentLang = 'hin'; localStorage.setItem('preferredLanguage', 'hin'); localStorage.setItem('sadahaq_lang_selected', 'true'); app.renderLanguage(); app.renderCategories(); app.renderProducts(); app.closeAccountModal();">
+              हिन्दी (साद्दाहक)
+            </button>
+            <button class="modal-submit-btn" style="margin-top: 0; background: var(--text-secondary);" onclick="app.currentLang = 'eng'; localStorage.setItem('preferredLanguage', 'eng'); localStorage.setItem('sadahaq_lang_selected', 'true'); app.renderLanguage(); app.renderCategories(); app.renderProducts(); app.closeAccountModal();">
+              English
+            </button>
+          </div>
+        </div>
+
+        <div style="font-size: 12px; color: var(--text-secondary); text-align: center;">
+          ⚡ 10-Minute Instant Grocery Delivery Engine by SadaHaq.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-links">
+      <a href="#">सब्जियां और फल</a>
+      <span>•</span>
+      <a href="#">डेयरी और ब्रेड</a>
+      <span>•</span>
+      <a href="#">आटा और दालें</a>
+      <span>•</span>
+      <a href="#">कूपन और छूट</a>
+    </div>
+    <div>
+      © 2026 <strong data-i18n="brand_name">साद्दाहक</strong> <strong data-i18n="brand_suffix">क्विक</strong> (quick.sadahaq.org). सर्वाधिकार सुरक्षित।
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
